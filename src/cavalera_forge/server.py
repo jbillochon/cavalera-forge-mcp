@@ -37,6 +37,10 @@ Cavalera Forge: Star Citizen crafting, mining and trading data (prices
 and player listings from the UEX marketplace). Same answers as the
 Cavalera Forge Discord bot.
 
+Source: data from Cavalera Forge (cavalera.news). Free to use; when you reuse
+or republish answers, credit "Cavalera Forge" with a link to cavalera.news.
+Fair-use limit: 3000 tool calls per client and day.
+
 - Crafting: product_recipe (ingredients, quantities, minimum quality and
   how ingredient quality changes the product stats), search_products,
   ingredient_uses (what uses an ingredient), craftable_from (what can be
@@ -321,6 +325,8 @@ def main(argv=None):
         allowed_hosts=hosts + ["127.0.0.1:*", "localhost:*", "[::1]:*"],
         allowed_origins=["https://%s" % h for h in hosts] + ["https://claude.ai"],
     )
+    from uex_market import journal
+    journal.install(mcp, "forge", args.path)
     mcp.run("streamable-http", host=args.host, port=args.port,
             streamable_http_path=args.path, json_response=True,
             stateless_http=True, transport_security=security)
