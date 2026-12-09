@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cavalera-forge-mcp"
-version = "0.1.2"
+version = "0.1.3"
 description = "MCP server for Star Citizen crafting, mining and trading: recipes, quality effects, mining locations, scan signatures, refineries, prices and the UEX player marketplace."
 readme = "README.md"
 license = "MIT"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
     "mcp>=2.3,<3",
-    "uex-market-mcp @ git+https://github.com/jbillochon/uex-market-mcp@6024e515db74ca884f98b011689af2712e593739",
+    "uex-market-mcp @ git+https://github.com/jbillochon/uex-market-mcp@0a8893da172182d3086af76aec8e7ed3f098e37d",
 ]
 
 [project.urls]
